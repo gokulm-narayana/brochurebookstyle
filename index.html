@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuraEye – Premium Surveillance Solutions | Digital Brochure</title>
+  <meta name="description" content="AI-powered CCTV surveillance — cameras, analytics, VMS, and industry solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient orbs -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-purple"></div>
+  </div>
+
+  <!-- Book wrapper scene -->
+  <div class="scene" id="scene">
+
+    <!-- Prev / Next arrows -->
+    <button class="nav-arrow nav-arrow--prev" id="prevBtn" aria-label="Previous page" disabled>
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="nav-arrow nav-arrow--next" id="nextBtn" aria-label="Next page">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <!-- Page label -->
+    <div class="page-label" id="pageLabel">Cover</div>
+    <!-- Progress dots -->
+    <div class="dot-nav" id="dotNav"></div>
+
+    <!-- ===== FLIPBOOK CONTAINER ===== -->
+    <div class="flipbook" id="flipbook">
+
+      <!-- ═══════════════════════════════════════
+           PAGE 0 – FRONT COVER (centered on book)
+      ═══════════════════════════════════════ -->
+      <div class="page page-cover" data-density="hard">
+        <!-- Background extends across both halves via ::before -->
+        <div class="cover-glow cover-glow-cyan"></div>
+        <div class="cover-glow cover-glow-pink"></div>
+        <!-- Cover content spans full book width, centered -->
+        <div class="cover-body">
+          <div class="cover-logo">
+            <svg width="88" height="88" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="58" stroke="url(#cg)" stroke-width="2" fill="none"/>
+              <rect x="30" y="40" width="60" height="45" rx="8" stroke="url(#cg)" stroke-width="2" fill="none"/>
+              <circle cx="60" cy="60" r="15" stroke="url(#cg)" stroke-width="2" fill="none"/>
+              <circle cx="75" cy="48" r="4" fill="url(#cg)"/>
+              <defs>
+                <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00f0ff"/>
+                  <stop offset="100%" style="stop-color:#ff007b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="cover-brand">NuraEye</h1>
+          <p class="cover-tagline">AI · Security · Intelligence</p>
+          <div class="cover-cam-wrap">
+            <img src="images/camera.png" alt="Security Camera" class="cover-cam-img">
+            <div class="scan-ring r1"></div>
+            <div class="scan-ring r2"></div>
+            <div class="scan-ring r3"></div>
+          </div>
+          <p class="cover-edition">Premium Surveillance Solutions</p>
+          <button class="btn-flip" id="btnOpenBook">
+            Open Brochure &nbsp;<i class="fas fa-book-open"></i>
+          </button>
+          <p class="cover-hint"><i class="fas fa-hand-pointer"></i> Click or drag pages to flip</p>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 1 – ABOUT (left of spread 1)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">01</div>
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="pg-title">About <span class="grad">the Company</span></h2>
+          <p class="pg-body mt-12">
+            We provide advanced AI-powered CCTV surveillance solutions designed to secure homes,
+            businesses and public spaces. Our cameras deliver high-definition video, intelligent
+            analytics and real-time monitoring to ensure maximum protection.
+          </p>
+          <div class="highlight-box mt-16">
+            <div class="hb-icon"><i class="fas fa-eye"></i></div>
+            <p>Founded on the belief that safety should be accessible to everyone — from a small shop owner to a smart city operator.</p>
+          </div>
+          <div class="stat-row mt-20">
+            <div class="stat-card">
+              <span class="stat-val">500+</span>
+              <span class="stat-lbl">Clients</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val">12</span>
+              <span class="stat-lbl">Industries</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-val">99.9%</span>
+              <span class="stat-lbl">Uptime</span>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 2 – MISSION (right of spread 1)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">02</div>
+          <span class="eyebrow">Our Foundation</span>
+          <h2 class="pg-title">Mission & <span class="grad">Core Values</span></h2>
+          <p class="pg-body mt-10">Create smart, reliable, and affordable security systems for modern environments.</p>
+          <div class="mini-grid mt-16">
+            <div class="mini-card" style="--a:#00f0ff">
+              <div class="mi-icon"><i class="fas fa-camera"></i></div>
+              <h4>High-Definition</h4>
+              <p>Crystal clear 4K resolution for detailed surveillance</p>
+            </div>
+            <div class="mini-card" style="--a:#bf00ff">
+              <div class="mi-icon"><i class="fas fa-brain"></i></div>
+              <h4>AI Analytics</h4>
+              <p>Intelligent detection and threat recognition</p>
+            </div>
+            <div class="mini-card" style="--a:#ff007b">
+              <div class="mi-icon"><i class="fas fa-bell"></i></div>
+              <h4>Real-Time Alerts</h4>
+              <p>Instant alerts and 24/7 surveillance</p>
+            </div>
+            <div class="mini-card" style="--a:#ffae00">
+              <div class="mi-icon"><i class="fas fa-shield-alt"></i></div>
+              <h4>Weatherproof</h4>
+              <p>IP66-rated outdoor durability</p>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--left"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 3 – PRODUCT RANGE (left of spread 2)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">03</div>
+          <span class="eyebrow">What We Make</span>
+          <h2 class="pg-title">Our <span class="grad">Product Range</span></h2>
+          <p class="pg-body mt-8">Comprehensive surveillance solutions for every environment.</p>
+          <div class="prod-list mt-16">
+            <div class="prod-item" style="--a:#00f0ff">
+              <div class="prod-icon">
+                <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="20" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M13 20 Q13 8 25 5 Q37 8 37 20" fill="#1a1a2e" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="18" r="6" stroke="#ff007b" stroke-width="1.5"/><rect x="21" y="33" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/></svg>
+              </div>
+              <div class="prod-body"><h4>Dome Cameras</h4><p>Ideal for indoor surveillance — compact and discreet design.</p></div>
+              <span class="prod-tag">Indoor</span>
+            </div>
+            <div class="prod-item" style="--a:#ff007b">
+              <div class="prod-icon">
+                <svg viewBox="0 0 50 50" fill="none"><ellipse cx="20" cy="25" rx="12" ry="8" fill="#1a1a2e" stroke="currentColor" stroke-width="1.5"/><rect x="30" y="21" width="16" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="25" r="3.5" fill="none" stroke="#00f0ff" stroke-width="1.5"/></svg>
+              </div>
+              <div class="prod-body"><h4>Bullet Cameras</h4><p>Outdoor monitoring with long-distance visibility.</p></div>
+              <span class="prod-tag">Outdoor</span>
+            </div>
+            <div class="prod-item" style="--a:#bf00ff">
+              <div class="prod-icon">
+                <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="36" r="9" fill="#1a1a2e" stroke="currentColor" stroke-width="1.5"/><line x1="25" y1="27" x2="25" y2="15" stroke="#ff007b" stroke-width="2"/><rect x="17" y="6" width="16" height="11" rx="3" fill="#1a1a2e" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="11" r="4" fill="none" stroke="#ff007b" stroke-width="1.5"/></svg>
+              </div>
+              <div class="prod-body"><h4>PTZ Cameras</h4><p>Pan-Tilt-Zoom for large area coverage and smart tracking.</p></div>
+              <span class="prod-tag">360°</span>
+            </div>
+            <div class="prod-item" style="--a:#ffae00">
+              <div class="prod-icon">
+                <svg viewBox="0 0 50 50" fill="none"><rect x="13" y="13" width="24" height="20" rx="4" fill="#1a1a2e" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="22" r="6" fill="none" stroke="#ff007b" stroke-width="1.5"/><circle cx="16" cy="30" r="1" fill="currentColor"/><path d="M13 36 Q16 34 19 36" stroke="#00f0ff" stroke-width="1.2" fill="none"/><path d="M10 40 Q16 37 22 40" stroke="#00f0ff" stroke-width="1.2" fill="none" opacity="0.5"/></svg>
+              </div>
+              <div class="prod-body"><h4>Wireless Cameras</h4><p>Easy installation and remote mobile monitoring.</p></div>
+              <span class="prod-tag">Wi-Fi</span>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 4 – CAMERA SHOWCASE (right of spread 2)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">04</div>
+          <span class="eyebrow">Live Surveillance</span>
+          <h2 class="pg-title">Camera <span class="grad">Showcase</span></h2>
+          <div class="cam-grid mt-16">
+            <div class="cam-tile"><img src="images/cctv_cam01.png" alt="CAM 01"><div class="cam-tile-label">CAM 01</div><div class="cam-tile-live"></div></div>
+            <div class="cam-tile cam-tile--alert"><img src="images/cctv_cam02.png" alt="CAM 02"><div class="cam-tile-label">CAM 02</div></div>
+            <div class="cam-tile"><img src="images/cctv_cam03.png" alt="CAM 03"><div class="cam-tile-label">CAM 03</div><div class="cam-tile-live"></div></div>
+            <div class="cam-tile"><img src="images/cctv_cam04.png" alt="CAM 04"><div class="cam-tile-label">CAM 04</div></div>
+          </div>
+          <div class="cam-caption mt-12">
+            <h3>Multi-Feed Live Grid</h3>
+            <p>Real-time AI overlays across all channels simultaneously. 24×7 intelligent monitoring with instant alert triggers.</p>
+          </div>
+        </div>
+        <div class="page-edge page-edge--left"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 5 – KEY FEATURES A (left of spread 3)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">05</div>
+          <span class="eyebrow">What We Offer</span>
+          <h2 class="pg-title">Key <span class="grad">Features</span></h2>
+          <div class="bento mt-14">
+            <div class="b-card b-hero" style="--a:#00f0ff">
+              <div class="b-icon"><i class="fas fa-video"></i></div>
+              <h4>Ultra HD Video</h4>
+              <p>4MP / 5MP / 8MP resolution for razor-sharp footage, day and night</p>
+              <div class="b-badges"><span>4MP</span><span>5MP</span><span>8MP</span></div>
+            </div>
+            <div class="b-card" style="--a:#bf00ff">
+              <div class="b-icon"><i class="fas fa-brain"></i></div>
+              <h4>AI Detection</h4>
+              <p>Human & vehicle recognition driven by deep learning</p>
+            </div>
+            <div class="b-card" style="--a:#ff007b">
+              <div class="b-icon"><i class="fas fa-bell"></i></div>
+              <h4>Smart Motion Alerts</h4>
+              <p>Push notifications for suspicious activity instantly</p>
+            </div>
+            <div class="b-card" style="--a:#00f0ff">
+              <div class="b-icon"><i class="fas fa-film"></i></div>
+              <h4>Crystal Clear Video</h4>
+              <p>Low-light optimised sensors for flawless clarity</p>
+            </div>
+            <div class="b-card" style="--a:#ffae00">
+              <div class="b-icon"><i class="fas fa-satellite-dish"></i></div>
+              <h4>24×7 Monitoring</h4>
+              <p>Round-the-clock with zero downtime</p>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 6 – KEY FEATURES B (right of spread 3)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">06</div>
+          <span class="eyebrow">More Capabilities</span>
+          <h2 class="pg-title">Extended <span class="grad">Feature Set</span></h2>
+          <div class="bento mt-14">
+            <div class="b-card" style="--a:#00f0ff">
+              <div class="b-icon"><i class="fas fa-mobile-alt"></i></div>
+              <h4>Mobile App Monitoring</h4>
+              <p>Live view and alerts right on your smartphone</p>
+            </div>
+            <div class="b-card" style="--a:#ff007b">
+              <div class="b-icon"><i class="fas fa-globe"></i></div>
+              <h4>Access Anywhere</h4>
+              <p>Stream from any device, any location, anytime</p>
+            </div>
+            <div class="b-card" style="--a:#bf00ff">
+              <div class="b-icon"><i class="fas fa-microphone"></i></div>
+              <h4>Two-Way Audio</h4>
+              <p>Speak and listen through the camera in real time</p>
+            </div>
+            <div class="b-card" style="--a:#ffae00">
+              <div class="b-icon"><i class="fas fa-shield-alt"></i></div>
+              <h4>Weatherproof</h4>
+              <p>IP66-rated outdoor durability against rain & dust</p>
+            </div>
+            <div class="b-card b-hero" style="--a:#ff007b">
+              <div class="b-icon"><i class="fas fa-cloud"></i></div>
+              <h4>Cloud & Local Storage</h4>
+              <p>Flexible dual-storage — cloud or on-device NVR / SD card</p>
+              <div class="b-badges"><span>Cloud</span><span>Local NVR</span><span>SD Card</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--left"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 7 – AI ANALYTICS (left of spread 4)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">07</div>
+          <div class="badge badge-ai"><span class="bdot bdot-cyan"></span>AI POWERED</div>
+          <h2 class="pg-title mt-8">AI Video <span class="grad">Analytics</span></h2>
+          <p class="pg-body mt-6">Our intelligent surveillance system includes:</p>
+          <div class="ai-list mt-12">
+            <div class="ai-row" style="--c:#00f0ff">
+              <div class="ai-ico"><i class="fas fa-user-circle"></i></div>
+              <div class="ai-body"><h4>Face Detection</h4><div class="ai-bar"><div class="ai-fill" style="width:92%"></div></div></div>
+              <span class="ai-n">01</span>
+            </div>
+            <div class="ai-row" style="--c:#ff007b">
+              <div class="ai-ico"><i class="fas fa-shield-virus"></i></div>
+              <div class="ai-body"><h4>Intrusion Detection</h4><div class="ai-bar"><div class="ai-fill" style="width:87%"></div></div></div>
+              <span class="ai-n">02</span>
+            </div>
+            <div class="ai-row" style="--c:#bf00ff">
+              <div class="ai-ico"><i class="fas fa-grip-lines"></i></div>
+              <div class="ai-body"><h4>Line Crossing</h4><div class="ai-bar"><div class="ai-fill" style="width:78%"></div></div></div>
+              <span class="ai-n">03</span>
+            </div>
+            <div class="ai-row" style="--c:#ffae00">
+              <div class="ai-ico"><i class="fas fa-crosshairs"></i></div>
+              <div class="ai-body"><h4>Person / Object Tracking</h4><div class="ai-bar"><div class="ai-fill" style="width:95%"></div></div></div>
+              <span class="ai-n">04</span>
+            </div>
+            <div class="ai-row" style="--c:#00f0ff">
+              <div class="ai-ico"><i class="fas fa-bell"></i></div>
+              <div class="ai-body"><h4>Smart Alerts</h4><div class="ai-bar"><div class="ai-fill" style="width:89%"></div></div></div>
+              <span class="ai-n">05</span>
+            </div>
+            <div class="ai-row" style="--c:#ff007b">
+              <div class="ai-ico"><i class="fas fa-chart-line"></i></div>
+              <div class="ai-body"><h4>Behavior Analysis</h4><div class="ai-bar"><div class="ai-fill" style="width:83%"></div></div></div>
+              <span class="ai-n">06</span>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 8 – VMS (right of spread 4)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">08</div>
+          <div class="badge badge-live"><span class="bdot bdot-pink"></span>LIVE SYSTEM</div>
+          <h2 class="pg-title mt-8">AI Video Management <span class="grad">System</span></h2>
+          <div class="vms-mock mt-12">
+            <div class="vms-bar">
+              <div class="vms-dots"><span></span><span></span><span></span></div>
+              <span class="vms-title-label">VMS Dashboard</span>
+              <span class="vms-live-tag"><span class="bdot bdot-green"></span>Live</span>
+            </div>
+            <div class="vms-cams">
+              <div class="vc vc--on"><img src="images/cctv_cam01.png" alt="C1"><span>CAM 01</span></div>
+              <div class="vc"><img src="images/cctv_cam02.png" alt="C2"><span>CAM 02</span></div>
+              <div class="vc vc--alert"><img src="images/cctv_cam03.png" alt="C3"><span>CAM 03</span><div class="vc-alert">!</div></div>
+              <div class="vc"><img src="images/cctv_cam04.png" alt="C4"><span>CAM 04</span></div>
+            </div>
+            <div class="vms-stats"><b style="color:#00f0ff">4</b> Cams &nbsp;·&nbsp; <b style="color:#ff007b">2</b> Alerts &nbsp;·&nbsp; <b style="color:#00f0ff">99%</b> Uptime</div>
+          </div>
+          <ul class="vms-feats mt-12">
+            <li style="--c:#00f0ff"><i class="fas fa-tachometer-alt"></i>Real-Time Monitoring Dashboard</li>
+            <li style="--c:#bf00ff"><i class="fas fa-th"></i>Multi-Camera Live View (64 streams)</li>
+            <li style="--c:#ff007b"><i class="fas fa-bell"></i>AI-Filtered Smart Alerts Panel</li>
+            <li style="--c:#ffae00"><i class="fas fa-search"></i>Video Playback & Event Search</li>
+            <li style="--c:#00f0ff"><i class="fas fa-mobile-alt"></i>Remote Mobile Monitoring</li>
+            <li style="--c:#bf00ff"><i class="fas fa-user-lock"></i>Role-Based User Access Control</li>
+          </ul>
+        </div>
+        <div class="page-edge page-edge--left"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 9 – INDUSTRY SOLUTIONS A (left of spread 5)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">09</div>
+          <span class="eyebrow">Sector Solutions</span>
+          <h2 class="pg-title">Industry <span class="grad">Solutions</span></h2>
+          <p class="pg-body mt-6">AI models & hardware designed for your industry's unique challenges.</p>
+          <div class="ind-grid mt-12">
+            <div class="ind-card">
+              <img src="images/residential.png" alt="Residential">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#00f0ff">Residential</h4><ul><li>Perimeter Intrusion Alerts</li><li>Visitor Access Logs</li><li>24/7 Gate Surveillance</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/banking.png" alt="Banking">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#ff007b">Banking</h4><ul><li>Vandalism Alerts</li><li>Facial Recognition</li><li>Access Control</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/education.png" alt="Education">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#bf00ff">Education</h4><ul><li>Proactive Monitoring</li><li>Lockdown Integration</li><li>Campus Safety Grids</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/smartcity.png" alt="Smart City">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#00f0ff">Smart City</h4><ul><li>ANPR Traffic Tracking</li><li>Municipal Safety Grids</li><li>Incident Analytics</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/office.png" alt="Offices">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#ffae00">Offices</h4><ul><li>Access Zone Control</li><li>Visitor Management</li><li>After-Hours Alerts</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/retail.png" alt="Retail">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#ff007b">Retail</h4><ul><li>Live Heatmaps</li><li>Customer Counting</li><li>Theft Deterrence</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 10 – INDUSTRY SOLUTIONS B (right of spread 5)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner">
+          <div class="pg-num">10</div>
+          <span class="eyebrow">More Sectors</span>
+          <h2 class="pg-title">Industry & <span class="grad">Solutions</span></h2>
+          <div class="ind-grid5 mt-12">
+            <div class="ind-card">
+              <img src="images/warehouse.png" alt="Warehouses">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#00f0ff">Warehouses</h4><ul><li>Inventory Loss Prevention</li><li>Forklift Safety Zones</li><li>Night-Mode Coverage</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/factory.png" alt="Factories">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#ffae00">Factories</h4><ul><li>PPE Compliance Detection</li><li>Zone Restriction Alerts</li><li>Shift Analytics</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/healthcare.png" alt="Hospitals">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#ff007b">Hospitals</h4><ul><li>Privacy Compliant</li><li>Wandering Alerts</li><li>Slip & Fall Detection</li></ul></div>
+            </div>
+            <div class="ind-card">
+              <img src="images/parking.png" alt="Parking">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#00f0ff">Parking</h4><ul><li>ANPR Entry / Exit</li><li>Occupancy Tracking</li><li>Incident Recording</li></ul></div>
+            </div>
+            <div class="ind-card ind-card--wide">
+              <img src="images/construction.png" alt="Construction">
+              <div class="ind-ov"></div>
+              <div class="ind-info"><h4 style="color:#bf00ff">Construction Sites</h4><ul><li>Hardhat Detection</li><li>Equipment Security</li><li>Progress Time-lapse</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="page-edge page-edge--left"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 11 – CONTACT (left of spread 6)
+      ═══════════════════════════════════════ -->
+      <div class="page page-dark">
+        <div class="page-inner contact-page">
+          <div class="cg cg-c"></div>
+          <div class="cg cg-p"></div>
+          <div class="pg-num">11</div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="pg-title mt-6">Contact <span class="grad">& Support</span></h2>
+          <p class="pg-body mt-8">Our team is ready to help you build the right surveillance solution. We'll respond within one business day.</p>
+          <div class="cc-list mt-16">
+            <a href="tel:+91XXXXXXXXXX" class="cc-row" style="--a:#00f0ff">
+              <div class="cc-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="cc-body"><span>Phone</span><strong>+91 XXXXX XXXXX</strong></div>
+              <i class="fas fa-arrow-right cc-arr"></i>
+            </a>
+            <a href="mailto:sales@yourcompany.com" class="cc-row" style="--a:#ff007b">
+              <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+              <div class="cc-body"><span>Email</span><strong>sales@yourcompany.com</strong></div>
+              <i class="fas fa-arrow-right cc-arr"></i>
+            </a>
+            <a href="https://www.yourcompany.com" class="cc-row" style="--a:#bf00ff">
+              <div class="cc-icon"><i class="fas fa-globe"></i></div>
+              <div class="cc-body"><span>Website</span><strong>www.yourcompany.com</strong></div>
+              <i class="fas fa-arrow-right cc-arr"></i>
+            </a>
+          </div>
+          <div class="soc-row mt-16">
+            <span class="soc-lbl">Follow us</span>
+            <div class="soc-icons">
+              <a href="#" class="soc-btn" style="--s:#0a66c2"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="soc-btn" style="--s:#fff"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" class="soc-btn" style="--s:#e1306c"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="soc-btn" style="--s:#f00"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <p class="footer-line mt-16"><i class="fas fa-shield-alt" style="color:#00f0ff"></i> Trusted surveillance solutions — built for every environment.</p>
+        </div>
+        <div class="page-edge page-edge--right"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           PAGE 12 – BACK COVER (shown alone)
+      ═══════════════════════════════════════ -->
+      <div class="page page-back" data-density="hard">
+        <div class="back-body">
+          <div class="back-logo">
+            <svg width="70" height="70" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="58" stroke="url(#bg2)" stroke-width="2" fill="none"/>
+              <rect x="30" y="40" width="60" height="45" rx="8" stroke="url(#bg2)" stroke-width="2" fill="none"/>
+              <circle cx="60" cy="60" r="15" stroke="url(#bg2)" stroke-width="2" fill="none"/>
+              <circle cx="75" cy="48" r="4" fill="url(#bg2)"/>
+              <defs>
+                <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00f0ff"/>
+                  <stop offset="100%" style="stop-color:#ff007b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h2 class="back-brand">NuraEye</h2>
+          <p class="back-sub">Intelligence Beyond Sight</p>
+          <div class="back-div"></div>
+          <p class="back-addr">NuraEye Technologies Pvt. Ltd.<br>India · Global Presence</p>
+          <p class="back-copy">© 2025 NuraEye. All rights reserved.<br>Confidential product brochure.</p>
+        </div>
+      </div>
+
+    </div><!-- /.flipbook -->
+
+  </div><!-- /.scene -->
+
+  <!-- StPageFlip library -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
